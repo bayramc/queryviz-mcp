@@ -1,0 +1,55 @@
+{
+  "name": "queryviz-mcp",
+  "version": "1.0.1",
+  "description": "SAP table intelligence for AI coding assistants. Search tables, understand joins, generate queries, check S/4HANA migrations.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sap",
+    "abap",
+    "s4hana",
+    "query",
+    "sql",
+    "ai"
+  ],
+  "license": "MIT",
+  "author": "QueryViz (https://queryviz.io)",
+  "homepage": "https://queryviz.io/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bayramc/queryviz-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bayramc/queryviz-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "queryviz-mcp": "./dist/index.js"
+  },
+  "main": "./dist/server.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').chmodSync('dist/index.js', 0o755)\"",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}
